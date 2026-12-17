@@ -114,7 +114,7 @@ In production the two workers run continuously under systemd; see [Deploying in 
 | `DATABASE_URL` | Same PostgreSQL database as gnp-server (required) |
 | `OLLAMA_URL` | Ollama server address (required) |
 | `DECOMPOSE_MODEL` | Ollama model for splitting answers and naming topics (`mistral:7b-instruct`) |
-| `EMBEDDING_MODEL`, `SENTIMENT_MODEL`, `VIOLATION_MODEL` | Hugging Face models, downloaded automatically |
+| `EMBEDDING_MODEL`, `SENTIMENT_MODEL`, `VIOLATION_ZEROSHOT_MODEL` | Hugging Face models, downloaded automatically |
 | `MIN_CLUSTER_POINTS`, `MIN_CLUSTER_SIZE_PCT`, `OUTLIER_THRESHOLD` | Clustering settings |
 | `DB_SCHEMA` | Database schema (`public`) |
 
