@@ -44,7 +44,7 @@ refuses to build there.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -e .                 # add [experiments] for scripts/build_dataset.py
+pip install -e .
 cp .env.example .env             # then fill in DATABASE_URL and OLLAMA_URL
 ```
 

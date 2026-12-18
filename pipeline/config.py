@@ -38,14 +38,11 @@ EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 SENTIMENT_MODEL = os.environ.get(
     "SENTIMENT_MODEL", "cardiffnlp/twitter-roberta-base-sentiment-latest"
 )
-# Legacy toxic-bert backend, only used by scripts/test_violation.py.
-VIOLATION_MODEL = os.environ.get("VIOLATION_MODEL", "unitary/toxic-bert")
-VIOLATION_THRESHOLD = float(os.environ.get("VIOLATION_THRESHOLD", "0.5"))
 VIOLATION_ZEROSHOT_MODEL = os.environ.get(
     "VIOLATION_ZEROSHOT_MODEL", "MoritzLaurer/deberta-v3-base-zeroshot-v2.0"
 )
 # The score is the entailment probability of the strongest violation label (see
-# violation.classify_zeroshot). Swept over data/violation_testset.csv: 0.08 gives
+# violation.classify_zeroshot). Swept over data/violation_testset.csv (now in git history): 0.08 gives
 # F1 0.90 (P 1.00, R 0.81), and 0.05-0.10 all stay within 0.02 of that. It looks
 # low because each label is judged alone and ordinary complaints sit near 0.00.
 # Between the two thresholds a point is violation_status 'possible' (needs a
@@ -55,7 +52,6 @@ VIOLATION_ZEROSHOT_THRESHOLD = float(os.environ.get("VIOLATION_ZEROSHOT_THRESHOL
 VIOLATION_ZEROSHOT_STRONG_THRESHOLD = float(
     os.environ.get("VIOLATION_ZEROSHOT_STRONG_THRESHOLD", "0.5")
 )
-VIOLATION_THRESHOLD = float(os.environ.get("VIOLATION_THRESHOLD", "0.5"))
 CLASSIFIER_BATCH_SIZE = int(os.environ.get("CLASSIFIER_BATCH_SIZE", "16"))
 
 # min_cluster_size is the larger of the two. A percentage alone grows with the

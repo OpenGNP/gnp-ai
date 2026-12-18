@@ -122,8 +122,8 @@ In production the two workers run continuously under systemd; see [Deploying in 
 
 ```
 pipeline/   the production pipeline (run.py, worker.py and one module per stage)
-scripts/    research and evaluation scripts, not needed to run the pipeline
-docs/       pipeline design and model comparisons
+scripts/    clustering and decomposition code the pipeline imports (also runnable as experiment CLIs)
+docs/       pipeline design
 deploy/     systemd unit for the workers
-data/       datasets and evaluation reports
+data/       gold dataset for the experiment CLIs, and evaluation reports
 ```

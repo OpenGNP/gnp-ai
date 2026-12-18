@@ -236,7 +236,7 @@ RELABEL_CHUNK = 50
 
 def relabel(conn, *, dry_run: bool, form_ids: list[int] | None = None) -> int:
     """Re-run the classifiers over points the pipeline owns. Needed whenever
-    SENTIMENT_MODEL, VIOLATION_MODEL or VIOLATION_THRESHOLD changes."""
+    SENTIMENT_MODEL or a VIOLATION_ZEROSHOT_* setting changes."""
     targets = db.points_for_relabel(conn, form_ids)
     if not targets:
         _log("relabel: no pipeline-owned points")
