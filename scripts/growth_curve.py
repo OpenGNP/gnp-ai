@@ -24,6 +24,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import numpy as np
 
 from pipeline import cluster as cluster_mod
+from pipeline import config
 from pipeline import db
 
 SEED = 42
@@ -87,7 +88,7 @@ def main() -> None:
     print(f"{'n':>6}  {'mcs':>4}  {'topics':>6}  {'outlier':>8}  "
           f"{'kNN purity':>10}  {'largest':>8}  {'med size':>8}")
     for fraction in FRACTIONS:
-        take = max(cluster_mod.MIN_POINTS, int(len(points) * fraction))
+        take = max(config.MIN_CLUSTER_POINTS, int(len(points) * fraction))
         if take > len(points):
             continue
         sample = [points[i] for i in order[:take]]
